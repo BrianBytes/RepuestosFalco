@@ -1,0 +1,11 @@
+/* Impresion directa de la pagina (el ticket de 80 mm se genera en un iframe propio) */
+@media print {
+  @page { size: 80mm auto; margin: 0; }
+
+  body { background: #fff !important; }
+  .sidebar, .sidebar-overlay, .topbar, .ia-fab, .ia-panel, .toasts, .modal-backdrop, .no-print { display: none !important; }
+  .shell { display: block !important; }
+  .main { padding: 0 !important; max-width: none !important; }
+  .card { box-shadow: none !important; border-color: #ccc !important; }
+  .btn, .icon-btn { display: none !important; }
+}
