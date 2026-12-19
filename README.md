@@ -21,6 +21,7 @@ RepuestosFalco/
     ├── vite.config.js
     ├── public/
     └── backend/
+    
 ```
 
 No se necesita un archivo `nginx.conf` aparte: la configuración de Nginx está integrada dentro de `compose.yml`.
