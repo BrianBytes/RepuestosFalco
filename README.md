@@ -9,22 +9,18 @@ La interfaz se compila manualmente con **Vite** y se publica con **Nginx**; el b
 ## Estructura del proyecto
 
 ```text
-PROYECTO-CRUD/
-├── public/                 # Código fuente del frontend Vue 3 (componentes, JS, CSS)
-├── package.json            # Dependencias y scripts del frontend (Vue + Vite)
-├── vite.config.js          # Configuración de desarrollo y compilación
-├── dist/                   # Generado por "npm run build" (no versionado)
-├── web/                    # Copia del frontend compilado que sirve Nginx
-├── compose.yml             # PostgreSQL + Nginx (proxy /api incluido)
-├── backend/
-│   ├── server.js           # Arranque del backend: node server.js
-│   ├── package.json        # Dependencias propias del backend
-│   ├── db.js, env.js, auth.js, stock.js, utils.js
-│   ├── schema.sql, seed.js
-│   ├── routes/
-│   └── services/
-├── .env.example
-└── README.md
+RepuestosFalco/
+├── README.md
+├── compose.yml
+├── web/
+└── inventarioRP/
+    ├── .env.example
+    ├── .gitignore
+    ├── package.json
+    ├── package-lock.json
+    ├── vite.config.js
+    ├── public/
+    └── backend/
 ```
 
 No se necesita un archivo `nginx.conf` aparte: la configuración de Nginx está integrada dentro de `compose.yml`.
@@ -44,7 +40,7 @@ No se necesita un archivo `nginx.conf` aparte: la configuración de Nginx está 
 El frontend actual es Vue 3 con plantillas dentro de componentes JavaScript, sin archivos `.vue`. Vite lo empaqueta y minifica sin cambiar el diseño ni la lógica. **La compilación no se ejecuta automáticamente**: debe hacerla usted cuando modifique el frontend.
 
 ```bash
-cd /home/brahian/PROYECTO-CRUD
+/home/brahian/proyecto_final/inventarioRP
 npm install          # solo la primera vez
 npm run build        # genera dist/
 mkdir -p web
@@ -60,7 +56,7 @@ cp -r dist/. web/    # copia el contenido compilado a web/
 ### 1. Iniciar el backend
 
 ```bash
-cd /home/brahian/PROYECTO-CRUD/backend
+/home/brahian/proyecto_final/backend
 npm install          # solo la primera vez
 node server.js
 ```
@@ -81,7 +77,7 @@ Al iniciar, `node server.js`:
 En otra terminal:
 
 ```bash
-cd /home/brahian/PROYECTO-CRUD
+/home/brahian/proyecto_final
 docker compose up -d
 ```
 
